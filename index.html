@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pushpanjali Shukla | Content Creator & Writer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0d0d0d;
+            --accent: #FF4D6D;
+            --accent2: #FFD60A;
+            --text: #f0f0f0;
+            --muted: #888;
+            --card-bg: #141414;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(14px);
+            background: rgba(13,13,13,0.75);
+            border-bottom: 1px solid rgba(255,77,109,0.12);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.6rem;
+            letter-spacing: 3px;
+            color: var(--accent);
+        }
+
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* glow blobs */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px; right: -150px;
+            width: 650px; height: 650px;
+            background: radial-gradient(circle, rgba(255,77,109,0.14) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatBlob 8s ease-in-out infinite;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px; left: -100px;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(255,214,10,0.07) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: floatBlob 11s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBlob {
+            0%, 100% { transform: translateY(0px); }
+            50%       { transform: translateY(-28px); }
+        }
+
+        .hero-tag {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .hero-tag::before {
+            content: '';
+            display: block;
+            width: 44px; height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-name {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(4.5rem, 11vw, 10rem);
+            line-height: 0.88;
+            letter-spacing: 4px;
+            margin-bottom: 28px;
+        }
+        .hero-name span { color: var(--accent); }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--muted);
+            max-width: 480px;
+            line-height: 1.75;
+            margin-bottom: 44px;
+        }
+        .hero-desc strong { color: var(--text); }
+
+        .hero-cta { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 14px 34px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255,77,109,0.4);
+        }
+
+        .btn-ghost {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.3s;
+        }
+        .btn-ghost:hover { color: var(--text); }
+
+        /* vertical social rail */
+        .social-rail {
+            position: absolute;
+            right: 50px; top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+        }
+        .social-rail::before,
+        .social-rail::after {
+            content: '';
+            display: block;
+            width: 1px; height: 80px;
+            background: rgba(255,255,255,0.08);
+        }
+        .social-rail a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+            transition: color 0.3s;
+        }
+        .social-rail a:hover { color: var(--accent); }
+
+        /* ── SECTIONS ── */
+        section { padding: 110px 60px; }
+
+        .section-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-eyebrow::before {
+            content: '';
+            display: block;
+            width: 32px; height: 1px;
+            background: var(--accent);
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(2.6rem, 5vw, 4.5rem);
+            letter-spacing: 2px;
+            line-height: 1;
+            margin-bottom: 18px;
+        }
+
+        /* ── ABOUT ── */
+        .about { background: var(--card-bg); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            line-height: 1.85;
+            font-size: 0.98rem;
+            margin-bottom: 18px;
+        }
+        .about-text p strong { color: var(--text); }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--bg);
+            border: 1px solid rgba(255,77,109,0.15);
+            border-radius: 10px;
+            padding: 28px 24px;
+            transition: border-color 0.3s, transform 0.3s;
+        }
+        .stat-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 3.2rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            line-height: 1;
+        }
+        .stat-label {
+            color: var(--muted);
+            font-size: 0.8rem;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── WORK ── */
+        .work-section { background: var(--bg); }
+
+        .work-intro {
+            color: var(--muted);
+            max-width: 580px;
+            line-height: 1.75;
+            margin-top: 8px;
+            margin-bottom: 60px;
+            font-size: 0.98rem;
+        }
+
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        .video-card:hover {
+            border-color: rgba(255,77,109,0.35);
+            transform: translateY(-7px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .x-badge {
+            width: 34px; height: 34px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .x-badge svg { width: 15px; height: 15px; fill: white; }
+
+        .card-meta { line-height: 1.4; }
+        .card-meta .name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .card-meta .handle {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        .video-embed {
+            padding: 14px;
+            min-height: 180px;
+        }
+
+        /* force twitter embed to not overflow */
+        .twitter-tweet { max-width: 100% !important; }
+
+        .placeholder-body {
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 8px;
+            color: var(--muted);
+        }
+        .placeholder-body .icon {
+            font-size: 2rem;
+            opacity: 0.2;
+        }
+        .placeholder-body p { font-size: 0.82rem; }
+
+        .card-footer {
+            padding: 13px 18px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .view-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            transition: opacity 0.25s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .view-link:hover { opacity: 0.65; }
+
+        /* ── CONTACT ── */
+        .contact-section {
+            background: var(--card-bg);
+            text-align: center;
+        }
+        .contact-section .section-eyebrow { justify-content: center; }
+        .contact-section .section-eyebrow::before { display: none; }
+
+        .contact-desc {
+            color: var(--muted);
+            max-width: 480px;
+            margin: 8px auto 50px;
+            line-height: 1.75;
+            font-size: 0.98rem;
+        }
+
+        .contact-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .c-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .c-btn.x {
+            background: #000;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .c-btn.x:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+        }
+
+        .c-btn.mail {
+            background: var(--accent);
+            color: white;
+        }
+        .c-btn.mail:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(255,77,109,0.45);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 28px 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-brand {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.3rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+        }
+        footer p {
+            color: var(--muted);
+            font-size: 0.78rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 768px) {
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            .hero { padding: 120px 24px 60px; }
+            section { padding: 70px 24px; }
+            .social-rail { display: none; }
+            .about-grid { grid-template-columns: 1fr; gap: 44px; }
+            footer { padding: 22px 24px; flex-direction: column; gap: 10px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">PS</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">Videos</a></li>
+            <li><a href="#threads">Threads</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="home">
+        <div class="hero-tag">Content Creator &amp; Writer</div>
+        <h1 class="hero-name">
+            Pushpanjali<br><span>Shukla</span>
+        </h1>
+        <p class="hero-desc">
+            Crafting stories that <strong>stick</strong> - from viral threads to compelling long-form.
+            I turn ideas into words that move people.
+        </p>
+        <div class="hero-cta">
+            <a href="#work" class="btn-primary">View My Work</a>
+            <a href="#contact" class="btn-ghost">Get in touch &rarr;</a>
+        </div>
+
+        <div class="social-rail">
+            <a href="https://x.com/pushpanjalihere" target="_blank">X / Twitter</a>
+            <a href="mailto:puspanjalishukla2003@gmail.com">Gmail</a>
+        </div>
+    </section>
+
+    <!-- ── ABOUT ── -->
+    <section class="about" id="about">
+        <div class="section-eyebrow">About Me</div>
+        <h2 class="section-title">The Person Behind<br>The Content</h2>
+
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    Hey! I'm <strong>Pushpanjali Shukla</strong> - a content creator and writer who lives
+                    at the intersection of creativity and strategy.
+                </p>
+                <p>
+                    I specialise in building authentic narratives across platforms. Whether it's a punchy
+                    tweet, a scroll-stopping video, or long-form that keeps you reading - I make content
+                    that <strong>resonates</strong>.
+                </p>
+                <p>
+                    My work is proof that great content isn't just about words or visuals -
+                    it's about the <strong>connection</strong> it creates.
+                </p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Original Content</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">X</div>
+                    <div class="stat-label">Primary Platform</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Ideas in the Pipeline</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Authentic Voice</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── WORK ── -->
+    <section class="work-section" id="work">
+        <div class="section-eyebrow">Proof of Work</div>
+        <h2 class="section-title">Content That<br>Speaks for Itself</h2>
+        <p class="work-intro">
+            Real content, real results. Every piece below is published on X - raw, unfiltered,
+            and made with intent.
+        </p>
+
+        <div class="videos-grid">
+
+            <!-- ── Post 1 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2046195867506639316"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2046195867506639316" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 2 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2044738126577549489"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2044738126577549489" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 3 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2042216590834651319"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2042216590834651319" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 4 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2024482711357051314"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2024482711357051314" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 5 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2019800870981194128"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2019800870981194128" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 6 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2019067130088755562"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2019067130088755562" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 7 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2026596529746882786"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2026596529746882786" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 8 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/2045845463740694598"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/2045845463740694598" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- ── Post 9 ── -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1979977369826771072"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1979977369826771072" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── THREADS ── -->
+    <section class="work-section" id="threads" style="background: #111;">
+        <div class="section-eyebrow">Threads</div>
+        <h2 class="section-title">Written Words<br>That Hit Different</h2>
+        <p class="work-intro">
+            Long-form threads, storytelling, and ideas unpacked - one tweet at a time.
+        </p>
+
+        <div class="videos-grid">
+
+            <!-- Thread 1 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1978066273402568707"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1978066273402568707" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 2 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1976713595904778647"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1976713595904778647" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 3 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1973090771495690541"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1973090771495690541" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 4 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1970177571246735708"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1970177571246735708" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 5 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1965778000152052209"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1965778000152052209" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 6 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1961489284156067897"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1961489284156067897" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 7 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1957141535096528908"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1957141535096528908" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 8 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1952788744748065081"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1952788744748065081" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 9 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1914023202524962918"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1914023202524962918" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 10 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1904236099565973993"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1904236099565973993" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 11 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1900963342778609924"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1900963342778609924" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Thread 12 -->
+            <div class="video-card">
+                <div class="card-header">
+                    <div class="x-badge">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </div>
+                    <div class="card-meta">
+                        <div class="name">Pushpanjali Shukla</div>
+                        <div class="handle">@pushpanjalihere</div>
+                    </div>
+                </div>
+                <div class="video-embed">
+                    <blockquote class="twitter-tweet" data-theme="dark" data-width="100%">
+                        <a href="https://twitter.com/pushpanjalihere/status/1895178230983991600"></a>
+                    </blockquote>
+                </div>
+                <div class="card-footer">
+                    <a href="https://x.com/pushpanjalihere/status/1895178230983991600" target="_blank" class="view-link">View on X &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ── CONTACT ── -->
+    <section class="contact-section" id="contact">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="section-title">Let's Create<br>Something Together</h2>
+        <p class="contact-desc">
+            Open to collaborations, brand partnerships, and writing opportunities.
+            Drop a DM or send an email - I respond to everything.
+        </p>
+        <div class="contact-btns">
+            <a href="https://x.com/pushpanjalihere" target="_blank" class="c-btn x">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="white"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.743l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                @pushpanjalihere
+            </a>
+            <a href="mailto:puspanjalishukla2003@gmail.com" class="c-btn mail">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Send an Email
+            </a>
+        </div>
+    </section>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <div class="footer-brand">Pushpanjali Shukla</div>
+        <p>Content Creator &amp; Writer</p>
+        <p style="color:#333">Made with intent.</p>
+    </footer>
+
+    <!-- Twitter / X embed script -->
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+</body>
+</html>
