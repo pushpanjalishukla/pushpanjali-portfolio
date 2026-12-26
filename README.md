@@ -1,47 +1,34 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Pushpanjali Portfolio
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+An early portfolio page by Pushpanjali Shukla, from April 2026, stored in a copy of an open-source portfolio template.
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+- **Current site:** [www.pushpanjali.fun](https://www.pushpanjali.fun)
+- **This version:** [pushpanjalishukla.github.io/pushpanjali-portfolio](https://pushpanjalishukla.github.io/pushpanjali-portfolio/)
 
-# Features
+## What is in this repo
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+| Part | Who made it |
+| --- | --- |
+| `index.html` | Pushpanjali's page, added in one commit in April 2026. This is what GitHub Pages serves. |
+| Everything else, apart from this README | The [portfolio template](https://github.com/dillionverma/portfolio) by Dillion Verma and its contributors, unchanged. |
 
-# Getting Started Locally
+`index.html` is a standalone page. It does not use the template's code.
 
-1. Clone this repository to your local machine:
+The Next.js app in `src/`, the posts in `content/` and the images in `public/` still hold the template's sample content. The name, work history, projects and posts there are not Pushpanjali's. The earlier commit history also belongs to the template's authors.
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+## View it
 
-2. Move to the cloned directory
+Open `index.html` in a browser. No build step is needed.
 
-   ```bash
-   cd portfolio
-   ```
+To run the template app instead, with its sample content:
 
-3. Install dependencies:
+```bash
+pnpm install
+pnpm dev
+```
 
-   ```bash
-   pnpm install
-   ```
+Keep `index.html` in the root of `main`, because GitHub Pages serves it from there.
 
-4. Start the local Server:
+## Credit and license
 
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+The template was created by [Dillion Verma](https://github.com/dillionverma) and is released under the MIT License, copyright (c) 2024 Dillion Verma. See [LICENSE](LICENSE). To use the template, start from the [original repository](https://github.com/dillionverma/portfolio), not this copy.
